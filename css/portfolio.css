@@ -322,6 +322,9 @@ dialog pre {
 
   /* Put the logo alongside the institution, then let the research fill the width. */
   .position { grid-template-columns: 1fr 65px; column-gap: 13px; }
+  #vit { grid-template-columns: 1fr 80px; }
+  /* Account for the NTU wordmark's white margins without narrowing the heading. */
+  #ntu .institution img { width: 126%; max-width: none; margin: -10px 0 0 -13%; }
   .position + .position { border-top: 1px solid #e2e4e6; padding-top: 22px; margin-top: 24px; }
   .institution { grid-column: 2; grid-row: 1 / 4; padding: 5px 0 0; position: static; border: 0; }
   .institution::before { display: none; }
@@ -347,11 +350,16 @@ dialog pre {
   .bio .links { gap: 4px 13px; }
   .contents { column-gap: 16px; }
   .position { grid-template-columns: 1fr 54px; column-gap: 11px; }
+  #vit { grid-template-columns: 1fr 68px; }
   .institution { grid-row: 1 / 3; }
   .experience > .meta { grid-column: 1 / -1; }
   .brief > img { width: 38px; }
   .brief .when { width: 100%; }
   dialog { padding: 16px; }
+}
+
+@media (max-width: 350px) {
+  .bio .links { column-gap: 4px; justify-content: space-between; }
 }
 
 @media (pointer: coarse) {
