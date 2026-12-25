@@ -256,6 +256,41 @@ main > section, footer {
 .brief > img { width: 82px; height: 53px; object-fit: contain; }
 .role { font-style: italic; color: var(--muted); margin: 3px 0 5px; }
 .brief + .brief { margin-top: 21px; }
+
+/* Multiple roles at one company */
+.brief.role-timeline {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  row-gap: 10px;
+  line-height: 1.2;
+}
+.role-timeline > img { grid-row: 1 / 3; }
+.role-timeline ol { margin: 0; padding-left: 19px; list-style: none; }
+.role-timeline li { position: relative; margin: 0; }
+.role-timeline li:not(:last-child) { padding-bottom: 17px; }
+.role-timeline li::before, .role-timeline li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+}
+.role-timeline li::before {
+  left: -19px;
+  top: 6px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #bac3cc;
+}
+.role-timeline li:not(:last-child)::after {
+  left: -16px;
+  top: 13px;
+  bottom: -6px;
+  width: 1px;
+  background: #c8cfd6;
+}
+.role-timeline .row { flex-wrap: wrap; gap: 3px 14px; }
+.role-timeline h4 { margin-top: 0; }
+.role-timeline p { margin-top: 5px; }
+
 .where { margin: -8px 0 13px; }
 .honors { padding: 0; list-style: none; }
 .honors li { display: grid; grid-template-columns: 53px 1fr; align-items: baseline; }
@@ -343,6 +378,13 @@ dialog pre {
 
 @media (max-width: 640px) {
   h1 { font-size: 28px; }
+}
+
+@media (max-width: 550px) {
+  .brief.role-timeline { align-items: center; gap: 12px; }
+  .role-timeline > img { grid-row: 1; width: 38px; height: 38px; }
+  .role-timeline ol { grid-column: 1 / -1; }
+  .role-timeline .when { width: 100%; }
 }
 
 @media (max-width: 470px) {
